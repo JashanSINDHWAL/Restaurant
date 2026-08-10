@@ -1,0 +1,896 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: rgb(245, 245, 245);
+    overflow-x: hidden;
+}
+
+
+.navbar{
+    position: fixed;
+    z-index: 3;
+    background-color: transparent;
+    width: 100%;
+}
+.navbar.scrolled {
+    background-color: #0F172B; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.navbar h1{
+     font-family: "Nunito", sans-serif;
+     font-weight: bold;
+    
+}
+.navbar-nav a{
+    font-family: "Nunito", sans-serif;
+   
+    transition: .3s; 
+}
+.navbar-nav a:hover{
+    color: #FEA116;
+}
+
+
+
+
+
+/*BANNER*/
+#banner{
+    background-image: url(bg-hero.jpg);
+    width: 100%;
+    height: 125vh;
+    background-size: cover;
+    background-position: right;
+    align-items: center;
+    position: relative;
+}
+#banner::before{
+    position: absolute;
+    content: '';
+    background-color: rgba(11, 19, 36, 0.938);
+    inset: 0;
+    opacity: .9;
+}
+.bnrtxt{
+    align-items: center;
+    margin-top: 30vh;
+    color: white;
+    position: relative;
+}
+.bnrtxt h1{
+    font-family: "Nunito", sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.bnrtxt p{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+.bnrimg{
+    width: 50%;
+    
+}
+.bnrimg img{
+    width: 95vh;
+    margin-top: 8vh;
+    position: relative;
+    animation: rotateImg 25s linear infinite;
+}
+@keyframes rotateImg {
+    0% {
+        transform: rotate(10deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+.bnrtxt button{
+    font-family: "Nunito", sans-serif;
+    background-color: #FEA116;
+    color: white;
+    width: 34vh;
+    height: 9vh; 
+    border: 0;
+    border-radius: 4px;
+    margin-top: 2vh;
+}
+
+
+
+
+
+/*BANNER ANIMATIONS*/
+.bnrtxt h1,
+.bnrtxt p,
+.bnrtxt button {
+    opacity: 0;
+    animation: slideLeft 1s ease forwards;
+}
+.bnrtxt h1 {
+    animation-delay: 0.3s;
+     transform: translatex(50px);
+}
+.bnrtxt p {
+    animation-delay: 0.8s;
+     transform: translatez(50px);
+}
+.bnrtxt button {
+    animation-delay: 1.3s;
+    transform: translatey(50px);
+}
+@keyframes slideLeft {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+/*BOXES*/
+.box1{
+    background-color: white;
+    width: 45vh;
+    height: 35vh;
+    padding: 20px;
+    margin-top: 10vh;
+    transition: .3s;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.208);
+    opacity: 0;
+    transform: translateY(60px);
+    animation: fadeUp 0.8s ease forwards;
+}
+@keyframes fadeUp{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.box1:hover{
+    background-color: #FEA116;
+}
+.box1 i{
+    font-size: 45px;
+    color: #FEA116;
+    transition: .3s;
+}
+.box1:hover i{
+    color: white;
+}
+.box1 h5{
+    font-family: "Nunito", sans-serif;
+    font-weight: bolder;
+    margin-top: 15px;
+    transition: .3s;
+}
+.box1:hover h5{
+    color: white;
+}
+.box1 p{
+   opacity: .7;
+   transition: .3s;
+}
+.box1:hover p{
+    color: white;
+}
+
+
+
+
+
+.col-md-3:nth-child(1) .box1{
+    animation-delay: 0.5s;
+}
+.col-md-3:nth-child(2) .box1{
+    animation-delay: 0.8s;
+}
+.col-md-3:nth-child(3) .box1{
+    animation-delay: 1.1s;
+}
+.col-md-3:nth-child(4) .box1{
+    animation-delay: 1.4s;
+}
+
+
+
+
+
+
+
+
+
+/*ABOUT SECTION*/
+.abot{
+  gap: 12vh;
+  display: flex;
+}
+.bximg1{
+    display: flex;
+    gap: 15px;
+    margin-top: 18vh;
+}
+.bximg1 img{
+    width: 50%;
+    border-radius: 3px; 
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+    transform: translateY(100px);
+    animation-delay: .5s;
+}
+@keyframes fadeUp{
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.bximg2{
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+.bximg2 img{
+    width: 50%;
+    border-radius: 3px; 
+     animation: fadeDown 1s ease forwards;
+    opacity: 0;
+    transform: translatex(100px);
+     animation-delay: 0.5s;
+}
+@keyframes fadeDown{
+    to{
+        opacity: 1;
+        transform: translatex(0);
+    }
+}
+.abtxt{
+    margin-top: 30vh;
+    
+}
+.abtxt h3{
+    font-family: 'Pacifico', cursive;
+    color: #FEA116;
+    margin-left: -60px;
+}
+.abl{
+    display: flex;
+    gap: 10px;
+    animation: fadeLeft 1s ease forwards;
+    transform: translateX(60px);
+}
+.abli2{
+    background-color: #FEA116;
+    width: 60px;
+    height: 2px;
+    margin-top: 18px;
+   
+}
+.abtxt h1{
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+}
+.abtxt p{
+    margin-top: 4vh;
+    font-family: Arial, Helvetica, sans-serif;
+    opacity: .7;
+}
+.abtxt2{
+    display: flex;
+    gap: 50px;
+    margin-top: 5vh;
+}
+.abx1{
+    display: flex;
+    gap: 15px;
+}
+.abx1 h1{
+    font-family: "Nunito", sans-serif;
+    color: #FEA116;
+    font-weight: 900;
+    font-size: 50px;
+}
+.abx1 p{
+    font-family: Arial, Helvetica, sans-serif;
+    opacity: .8;
+}
+.abx1 span{
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+}
+.abxli{
+    background-color: #FEA116;
+    width: 5px;
+    height: 55px;
+}
+.abot button{
+    color: rgb(255, 255, 255);
+    font-family: "Nunito", sans-serif;
+    background-color: #FEA116;
+    width: 35vh;
+    height: 10vh;
+    border: 0;
+    border-radius: 4px;
+    font-size: 18px;
+    margin-top: 5vh;
+}
+
+
+
+
+
+
+
+
+
+
+
+/*FOOD MENU*/
+.fm{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15vh;
+}
+.fm h5{
+    font-family: 'Pacifico', cursive;
+    color: #FEA116;
+}
+.fml{
+    width: 55px;
+    height: 3px;
+    background-color: #FEA116;
+ 
+}
+.fmtxt h1{
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    text-align: center;
+}
+.ffm1{
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+.fmbx{
+    display: flex;
+  
+}
+.fmbx i{
+    font-size: 35px;
+    margin-top: 8px;
+}
+.fmbx p{
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 18px;
+    margin-top: 8px;
+}
+.fmbx span{
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    opacity: 1;
+}
+.fmobbx1{
+    display: flex;
+    gap: 30px;
+    margin-top: 10px;
+}
+.fmximg img{
+    width: 14vh;
+    border-radius: 3px;
+}
+.fmbxli{
+    background-color: rgba(0, 0, 0, 0.495);
+    width: 76vh;
+    height: .5px;
+}
+.clmd6{
+    display: flex;
+    gap: 20px;
+}
+.fhh{
+    display: flex;
+    gap: 40vh;
+}
+.col-md-6{
+    margin-top: 8vh;
+}
+.fmbxtxt h5{
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    padding-top: 10px; 
+}
+.fhh h1{
+    color: #FEA116;
+    font-size: 25px;
+    padding-top: 8px;
+}
+.fmbxtxt p{
+   line-height: 32px;
+   font-style: italic;
+   opacity: .8;
+}
+
+
+
+
+
+
+
+/*TABLE FORM*/
+.tbimg{
+    width: 50%;
+    position: relative; /* IMPORTANT */
+}
+
+.tbimg img{
+   width: 110.2vh;
+   height: 92.9vh;
+}
+.tbimg::before{
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background-color: #FEA116;
+    border-radius: 50%;
+    z-index: 1;
+}
+.play-btn{
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 2;
+    cursor: pointer;
+}
+.play-btn::before{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #FEA116;
+    z-index: -1;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(2);
+        opacity: 0.7;
+    }
+    70% {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+.tf{
+    background-color: #0F172B;
+    width: 100%;
+    height: 543.5px;
+}
+.tftxt{
+    padding: 40px;
+    padding-top: 60px;
+}
+.tftxt h5{
+     font-family: 'Pacifico', cursive;
+    color: #FEA116;
+}
+.tftxt h1{
+     font-family: "Nunito", sans-serif;
+     font-weight: 900;
+     color: white;
+}
+.rsr{
+    display: flex;
+    gap: 10px;
+}
+.rsrli{
+    background-color: #FEA116;
+    width: 45px;
+    height: 2px;
+    margin-top: 14px;
+}
+form input{
+  width: 43vh;
+  height: 10vh;
+  padding: 10px;
+  border: 0;
+  border-radius: 2px;
+  margin-bottom: 10px;
+  margin-top: -10px;
+}
+.form1{
+    display: flex;
+    gap: 20px;
+    margin-left: 40px;
+}
+.form2{
+    display: flex;
+    gap: 20px;
+    margin-left: 40px;
+    margin-top: 20px;
+}
+ form select {
+    width: 43vh;
+    height: 10vh;
+     margin-top: -10px;
+ 
+}
+.srm input{
+     width: 90vh;
+     height: 18vh;
+      margin-left: 40px;
+    margin-top: 10px;
+}
+.tf button{
+    background-color: #FEA116;
+    width: 90vh;
+    height: 9vh;
+    border-radius: 3px;
+    border: 0;
+    color: white;
+    font-weight: 450;
+    margin-left: 40px;
+    margin-top: 10px;
+}
+
+
+
+
+
+
+
+/*MEMBERS*/
+.mb{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15vh;
+}
+.mb h5{
+    font-family: 'Pacifico', cursive;
+    color: #FEA116;
+}
+.mbs{
+    width: 55px;
+    height: 3px;
+    background-color: #FEA116;
+}
+.mbb1 h1{
+    font-family: "Nunito", sans-serif;
+    text-align: center;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+
+
+.mbbx1{
+    width: 260px;
+    height: 350px;
+    background-color: #fff;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s;
+    border-radius: 5px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding-top: 20px;
+}
+.mbbx1:hover{
+    height: 380px;
+}
+.mbximg{
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    text-align: center;
+    margin: 0px 0px 0px 20px;
+}
+.mbximg img{
+    width: 100%;
+    object-fit: cover;
+    transition: 0.4s;  
+}
+.mbbx1:hover img{
+    transform: scale(1.2);
+}
+.mbxtxt{
+    text-align: center;
+    margin-top: 20px;
+}
+.mbxtxt h5{
+    margin: 5px 0;
+    font-size: 18px;
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+}
+.mbxtxt p{
+    margin: 0;
+    font-size: 14px;
+    color: gray;
+}
+.mbxa{
+    margin-top: 50px;
+    gap: 6px;
+    display: flex;
+    justify-content: center;
+}
+.mbbx1 i{
+    background-color: #FEA116;
+    width: 30px;
+    height: 0px;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px 20px 0px 0px;
+    transition: .3s;
+    opacity: 0;
+    margin-top: -20px;
+}
+.mbbx1:hover i{
+    opacity: 1;
+    height: 42px;
+}
+.mbxa a{
+    text-decoration: none;
+}
+
+
+
+
+
+/*TESTIMONIALS*/
+.tm{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15vh;
+}
+.tm h5{
+    font-family: 'Pacifico', cursive;
+    color: #FEA116;
+   
+}
+.tms{
+    width: 55px;
+    height: 3px;
+    background-color: #FEA116;
+}
+.tms1 h1{
+    font-family: "Nunito", sans-serif;
+    text-align: center;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.tmbx1{
+   
+    width: 60vh;
+    height: 40vh;
+    padding: 25px;
+    border: .5px solid rgba(0, 0, 0, 0.18);
+    margin-top: 30px;
+}
+.tmbx1 i{
+    font-size: 30px;
+    color: #FEA116;
+}
+.tmbx1:hover{
+    background-color: #FEA116;
+    color: white;
+    border: 0;
+}
+.tmbx1:hover i{
+    color: #fff;
+}
+.tmbx1 p{
+    font-family: Arial, Helvetica, sans-serif;
+    opacity: .6;
+    padding-top: 10px;
+}
+.tmbx1:hover p{
+    opacity: 1;
+}
+.tmbximg{
+    display: flex;
+    gap: -10px;
+}
+.tmbximg img{
+    width: 70%;
+    border-radius: 50%;
+}
+.tmtxt h5{
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      line-height: 5px;
+      padding-top: 20px;
+}
+
+.slider:hover .slide-track {
+    animation-play-state: paused;
+   
+}
+
+
+.slider {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* moving track */
+.slide-track {
+    display: flex;
+    width: calc(230px * 6);
+    animation: scroll 10s linear infinite;
+}
+
+/* har card */
+.slide-track .col-md-4 {
+    flex: 0 0 auto;
+}
+
+/* animation */
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+
+
+
+
+
+
+
+/*FOOTER*/
+footer{
+    background-color: #0F172B;
+    width: 100%;
+    height: 85vh;
+    margin-top: 20vh;
+}
+.ft{
+    display: flex;
+     color: white;
+    gap: 20vh;
+    margin-top: 18vh;
+    
+}
+.ft h4{
+    color: #FEA116;
+    font-family: 'Pacifico', cursive;
+}
+.cpyli{
+    width: 50px;
+    background-color: #FEA116;
+    height: 2px;
+    margin-top: 16px;
+}
+.cply2{
+    display: flex;
+    gap: -50px;
+}
+.cply2 i{
+   border: 1px solid #fff;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    transition: .3s;
+}
+.cply2 i:hover {
+    border: 0;
+    background-color: white;
+    color: #FEA116;
+}
+.hli5{
+    display: flex;
+    gap: 10px;
+}
+.ft li{
+   list-style: none;
+  padding-top: 10px;
+}
+.ft a{
+    text-decoration: none;
+    color: white;
+}
+.cntct i{
+    margin: 10px;
+}
+.nsl input{
+    border: 0;
+    padding: 10px;
+    width: 37vh;
+    height: 10vh;
+    border-radius: 2px;
+    position: absolute;
+}
+.nsl button{
+    border: 0;
+    background-color: #FEA116;
+    color: white;
+    width: 15vh;
+    height: 7vh;
+    border-radius: 2px;
+    position: relative;
+    margin-left: 118px;
+    margin-top: 9px;
+}
+
+
+.ffli{
+    width: 100%;
+    height: .5px;
+    background-color: #ffffff4a;
+    margin-top: 30px;
+}
+.fflt{
+    margin-top: 25px;
+}
+.fflt a{
+    color: white;
+   
+}
+.fflt p{
+    color: white;
+}
+.fflt1{
+    display: flex;
+    gap: 75vh;
+}
+.flt1{
+    background-color: #ffffff4a;
+   width: .5px;
+   height: 15px;
+}
+.fff2{
+    display: flex;
+    gap: 10px;
+    color: white;
+}
+.fffli{
+    background-color: rgba(255, 255, 255, 0.45);
+    width: .5px;
+    height: 18px;
+    margin-top: 4px;
+}
